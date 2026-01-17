@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Upload PDF{% endblock %}
+
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title mb-3">PDF to Excel Converter</h4>
+                <p class="text-muted mb-3">
+                    Table තියෙන PDF files වලට උචිතයි. Max size: {{ max_size_mb }} MB.
+                </p>
+                <form id="upload-form" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Select PDF file</label>
+                        <input class="form-control" type="file" id="file"
+                               name="file" accept="application/pdf" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        Convert &amp; Download Excel
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('upload-form');
+        const fileInput = document.getElementById('file');
+        const MAX_SIZE = { max_size_mb } * 1024 * 1024;  // bytes
+
+        form.addEventListener('submit', function (e) {
+            const file = fileInput.files[0];
+            if (!file) return;
+            if (file.size > MAX_SIZE) {
+                e.preventDefault();
+                alert(
+                    'File size ' + {
+                         max_size_mb } +
+                    ' MB ට වඩා වැඩිය. කරුණාකර කුඩා file එකක් use කරන්න.'
+                );
+            }
+        });
+    });
+</script>
+{% endblock %}

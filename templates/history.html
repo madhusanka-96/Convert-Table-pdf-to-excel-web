@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Conversion History{% endblock %}
+
+{% block content %}
+<h4 class="mb-3">Your Conversion History</h4>
+
+{% if conversions %}
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Original File</th>
+      <th>Date / Time</th>
+      <th>Download</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in conversions %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ c.original_name }}</td>
+      <td>{{ c.created_at }}</td>
+      <td>
+        <a class="btn btn-sm btn-outline-primary"
+           href="{{ url_for('download', conv_id=c.id) }}">
+          Excel Download
+        </a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="text-muted">දැනට history data එකක් නෑ.</p>
+{% endif %}
+{% endblock %}

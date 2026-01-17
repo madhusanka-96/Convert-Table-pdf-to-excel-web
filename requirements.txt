@@ -1,0 +1,6 @@
+flask
+gunicorn
+tabula-py
+pandas
+openpyxl
+werkzeug
